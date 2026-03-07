@@ -42,20 +42,25 @@ curl -fsSL https://storage.googleapis.com/amoy-heimdallv2-genesis/migrated_dump-
 
 ## Шаг 5: Установка rclone для загрузки snapshot
 
-sudo -v ; curl https://rclone.org/install.sh | sudo bash  
-mkdir -p ~/.config/rclone/
+sudo apt install pv
+sudo -v ; curl https://rclone.org/install.sh | sudo bash
 
 Создать конфиг ~/.config/rclone/rclone.conf:
 
-[r2]  
-type = s3  
-provider = Cloudflare  
-access_key_id = <ACCESS_KEY>  
-secret_access_key = <SECRET_KEY>  
-acl = private  
-region = auto  
-endpoint = https://<ACCOUNT_ID>.r2.cloudflarestorage.com
+cd ~/
+mkdir -p ~/.config/rclone/
+cat <<EOF > ~/.config/rclone/rclone.conf
+[r2]
+type = s3
+provider = Cloudflare
+access_key_id = 849df1cd0e8666858df4b1e182a4b2cd
+secret_access_key = 568a53f5d4ca2b3d38780cd3e7a11ce2d6fe2887fbbe04405a96fc77021e917c
+acl = private
+region = auto
+endpoint = https://dd74dc687a5ce54107082a6849814c19.r2.cloudflarestorage.com
+EOF
 
+> Список актуальных snapshot https://services.stakecraft.com/docs/snapshots/polygon-snapshot.
 ---
 
 ## Шаг 6: Загрузка snapshot Heimdall
@@ -108,5 +113,6 @@ curl -s localhost:26657/status | jq .result.sync_info
 - "latest_block_height" → текущий блок ноды
 
 ---
+
 
 После выполнения этих шагов Heimdall v2 полностью установлен и готов к работе с сетью Amoy Sentry.
