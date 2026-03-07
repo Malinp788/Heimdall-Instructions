@@ -72,7 +72,7 @@ export DEST_DIR="/var/lib/heimdall"
 ```bash
 rclone cat "$RCLONE_REMOTE:$RCLONE_PATH" | pv | tar -xz -C "$DEST_DIR"
 ```
-> Список актуальных snapshot https://services.stakecraft.com/docs/snapshots/polygon-snapshot.```
+> Список актуальных snapshot https://services.stakecraft.com/docs/snapshots/polygon-snapshot.
 ---
 
 ## Шаг 7: Настройка systemd сервиса для Heimdall
