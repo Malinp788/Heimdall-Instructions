@@ -61,19 +61,18 @@ region = auto
 endpoint = https://dd74dc687a5ce54107082a6849814c19.r2.cloudflarestorage.com
 EOF
 ```
-> Список актуальных snapshot https://services.stakecraft.com/docs/snapshots/polygon-snapshot.
 ---
 
-## Шаг 6: Загрузка snapshot Heimdall
+## Шаг 6: Применить переменные окружения и загрузить snapshot Heimdall
 ```bash
 export RCLONE_REMOTE="r2"  
 export RCLONE_PATH="sc-snapshots/heimdall-amoy_2026-03-07.tar.gz"  
 export DEST_DIR="/var/lib/heimdall"  
 ```
 ```bash
-sudo mkdir -p $DEST_DIR  
 rclone cat "$RCLONE_REMOTE:$RCLONE_PATH" | pv | tar -xz -C "$DEST_DIR"
 ```
+> Список актуальных snapshot https://services.stakecraft.com/docs/snapshots/polygon-snapshot.```
 ---
 
 ## Шаг 7: Настройка systemd сервиса для Heimdall
@@ -123,5 +122,6 @@ curl -s localhost:26657/status | jq .result.sync_info
 
 
 После выполнения этих шагов Heimdall v2 полностью установлен и готов к работе с сетью Amoy Sentry.
+
 
 
