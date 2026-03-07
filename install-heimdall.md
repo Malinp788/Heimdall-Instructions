@@ -5,43 +5,44 @@
 ---
 
 ## Шаг 1: Обновление и установка зависимостей
-
+```bash
 sudo apt -q update  
 sudo apt -qy install curl git jq lz4 build-essential wget pv screen  
 sudo apt -qy upgrade
-
+```
 ---
 
 ## Шаг 2: Установка RabbitMQ
-
+```bash
 sudo apt install rabbitmq-server -y  
 sudo systemctl enable rabbitmq-server  
 sudo systemctl start rabbitmq-server
-
+```
 ---
 
 ## Шаг 3: Установка Heimdall v2
-
+```bash
 curl -L https://raw.githubusercontent.com/0xpolygon/install/heimdall-v2/heimdall-v2.sh | sudo bash -s -- v0.6.0 amoy sentry  
-
+```
 Проверка установки:  
+```bash
 heimdalld version  
 which heimdalld
-
+```
 ---
 
 ## Шаг 4: Загрузка genesis файла
-
+```bash
 sudo mkdir -p /var/lib/heimdall/config  
 cd /var/lib/heimdall/config  
 curl -fsSL https://storage.googleapis.com/amoy-heimdallv2-genesis/migrated_dump-genesis.json -o genesis.json
-
+```
 > Файл genesis.json должен быть на месте до распаковки snapshot и запуска Heimdall.
 
 ---
 
 ## Шаг 5: Установка rclone для загрузки snapshot
-
+```bash
 sudo apt install pv
 sudo -v ; curl https://rclone.org/install.sh | sudo bash
 
@@ -116,3 +117,4 @@ curl -s localhost:26657/status | jq .result.sync_info
 
 
 После выполнения этих шагов Heimdall v2 полностью установлен и готов к работе с сетью Amoy Sentry.
+
