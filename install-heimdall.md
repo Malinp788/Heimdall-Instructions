@@ -96,12 +96,13 @@ LimitNOFILE=65535
 [Install]  
 WantedBy=multi-user.target
 ```
+> Для сохранения нажимаем комбинацию клавиш Ctrl + A + D, подтверждаем "y".
+
 Активировать сервис:
 ```bash  
 sudo systemctl daemon-reload  
 sudo systemctl enable heimdalld
 ```
-> Для сохранения нажимаем комбинацию клавиш Ctrl + A + D, подтверждаем "y".
 ---
 
 ## Шаг 8: Запуск сервиса Heimdall
@@ -122,6 +123,7 @@ curl -s localhost:26657/status | jq .result.sync_info
 
 
 После выполнения этих шагов Heimdall v2 полностью установлен и готов к работе с сетью Amoy Sentry.
+
 
 
 
