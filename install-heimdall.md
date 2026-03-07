@@ -45,9 +45,9 @@ curl -fsSL https://storage.googleapis.com/amoy-heimdallv2-genesis/migrated_dump-
 ```bash
 sudo apt install pv
 sudo -v ; curl https://rclone.org/install.sh | sudo bash
-
+```
 Создать конфиг ~/.config/rclone/rclone.conf:
-
+```bash
 cd ~/
 mkdir -p ~/.config/rclone/
 cat <<EOF > ~/.config/rclone/rclone.conf
@@ -60,25 +60,29 @@ acl = private
 region = auto
 endpoint = https://dd74dc687a5ce54107082a6849814c19.r2.cloudflarestorage.com
 EOF
-
+```
 > Список актуальных snapshot https://services.stakecraft.com/docs/snapshots/polygon-snapshot.
 ---
 
 ## Шаг 6: Загрузка snapshot Heimdall
-
+```bash
 export RCLONE_REMOTE="r2"  
 export RCLONE_PATH="sc-snapshots/heimdall-amoy_2026-03-07.tar.gz"  
 export DEST_DIR="/var/lib/heimdall"  
-
+```
+```bash
 sudo mkdir -p $DEST_DIR  
 rclone cat "$RCLONE_REMOTE:$RCLONE_PATH" | pv | tar -xz -C "$DEST_DIR"
-
+```
 ---
 
 ## Шаг 7: Настройка systemd сервиса для Heimdall
 
-Создать файл /etc/systemd/system/heimdalld.service:
-
+Создать файл:
+```bash
+nano /etc/systemd/system/heimdalld.service:
+```
+```bash
 [Unit]  
 Description=Heimdall Node  
 After=network.target  
@@ -92,24 +96,26 @@ LimitNOFILE=65535
 
 [Install]  
 WantedBy=multi-user.target
-
-Активировать сервис:  
+```
+Активировать сервис:
+```bash  
 sudo systemctl daemon-reload  
 sudo systemctl enable heimdalld
-
+```
+> Для сохранения нажимаем комбинацию клавиш Ctrl + A + D, подтверждаем "y".
 ---
 
 ## Шаг 8: Запуск сервиса Heimdall
-
+```bash  
 sudo systemctl start heimdalld  
 sudo systemctl status heimdalld
-
+```
 ---
 
 ## Шаг 9: Проверка синхронизации
-
+```bash  
 curl -s localhost:26657/status | jq .result.sync_info
-
+---
 - "catching_up": false → нода синхронизирована  
 - "latest_block_height" → текущий блок ноды
 
@@ -117,4 +123,5 @@ curl -s localhost:26657/status | jq .result.sync_info
 
 
 После выполнения этих шагов Heimdall v2 полностью установлен и готов к работе с сетью Amoy Sentry.
+
 
