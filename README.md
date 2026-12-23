@@ -1,3 +1,7 @@
+<p>
+  <img src="assets/header.svg" alt="Heimdall v2, sentry-нода для Polygon Amoy" width="100%">
+</p>
+
 # Установка Heimdall v2 (Amoy Sentry) для Polygon
 
 Данное руководство описывает правильную последовательность установки Heimdall v2 для сети Amoy (Sentry Node), включая загрузку genesis-файла и snapshot.
@@ -140,3 +144,7 @@ curl -s localhost:26657/status | jq .result.sync_info
 ---
 
 После выполнения этих шагов Heimdall v2 установлен и работает в сети Amoy как sentry-нода.
+
+---
+
+Другие гайды и мои валидаторы: [профиль Monika](https://github.com/Malinp788)
