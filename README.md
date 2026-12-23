@@ -1,5 +1,5 @@
 <p>
-  <img src="assets/header.svg" alt="Heimdall v2, sentry-нода для Polygon Amoy" width="100%">
+  <a href="https://github.com/Malinp788"><img src="assets/header.svg" alt="Heimdall v2, sentry-нода для Polygon Amoy" width="100%"></a>
 </p>
 
 # Установка Heimdall v2 (Amoy Sentry) для Polygon
